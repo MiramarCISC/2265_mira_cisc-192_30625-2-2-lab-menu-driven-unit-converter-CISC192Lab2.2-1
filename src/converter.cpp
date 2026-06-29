@@ -5,22 +5,22 @@ using namespace std;
 
 double inchesToCentimeters(double inches) {
     // TODO: return inches converted to centimeters.
-    return inches * 2.54;
+    return inches * CENTIMETERS_PER_INCH;
 }
 
 double centimetersToInches(double centimeters) {
     // TODO: return centimeters converted to inches.
-    return centimeters / 2.54;
+    return centimeters / CENTIMETERS_PER_INCH;
 }
 
 double poundsToKilograms(double pounds) {
     // TODO: return pounds converted to kilograms.
-    return pounds * 0.453592;
+    return pounds / POUNDS_PER_KILOGRAM;
 }
 
 double kilogramsToPounds(double kilograms) {
     // TODO: return kilograms converted to pounds.
-    return kilograms / 0.453592;
+    return kilograms * POUNDS_PER_KILOGRAM;
 }
 
 double fahrenheitToCelsius(double fahrenheit) {
@@ -35,14 +35,14 @@ double celsiusToFahrenheit(double celsius) {
 
 bool isValidMenuChoice(int choice) {
     // TODO: return true when choice is between EXIT_CHOICE and CELSIUS_TO_FAHRENHEIT.
-    return choice >= 0 && choice <= 6;
+    return choice >= EXIT_CHOICE && choice <= CELSIUS_TO_FAHRENHEIT;
 }
 
 bool requiresNonNegativeValue(int choice) {
     // Length and weight conversions cannot use negative values.
     // Temperature conversions may use negative values.
     // TODO: return true for choices 1 through 4.
-    return choice >= 1 && choice <= 4;
+    return choice >= INCHES_TO_CENTIMETERS && choice <= KILOGRAMS_TO_POUNDS;
 }
 
 bool isValidValueForChoice(int choice, double value) {
