@@ -4,53 +4,50 @@
 using namespace std;
 
 double inchesToCentimeters(double inches) {
-    // TODO: return inches converted to centimeters.
-    return 0.0;
+    return inches * CENTIMETERS_PER_INCH;
 }
 
 double centimetersToInches(double centimeters) {
-    // TODO: return centimeters converted to inches.
-    return 0.0;
+    return centimeters / CENTIMETERS_PER_INCH;
 }
 
 double poundsToKilograms(double pounds) {
-    // TODO: return pounds converted to kilograms.
-    return 0.0;
+    return pounds / POUNDS_PER_KILOGRAM; // Should be pounds*(kilogram/pounds) to get kilograms
 }
 
 double kilogramsToPounds(double kilograms) {
-    // TODO: return kilograms converted to pounds.
-    return 0.0;
+    return kilograms * POUNDS_PER_KILOGRAM; // Should be kilograms*(pounds/kilograms) to get pounds
 }
+// For the previous four functions, there are already named constants found in converter.hpp.
+// It is best to use those instead of hardcoded values.
 
 double fahrenheitToCelsius(double fahrenheit) {
-    // TODO: return Fahrenheit converted to Celsius.
-    return 0.0;
+    return (fahrenheit - 32) * (5.0 / 9.0);
+    // I recommend adding paranthesis to ensure an accurate result
 }
 
 double celsiusToFahrenheit(double celsius) {
-    // TODO: return Celsius converted to Fahrenheit.
-    return 0.0;
+    return (celsius * 9.0 / 5.0) + 32;
 }
 
 bool isValidMenuChoice(int choice) {
-    // TODO: return true when choice is between EXIT_CHOICE and CELSIUS_TO_FAHRENHEIT.
-    return false;
+    return choice >= EXIT_CHOICE && choice <= CELSIUS_TO_FAHRENHEIT;
 }
 
 bool requiresNonNegativeValue(int choice) {
-    // Length and weight conversions cannot use negative values.
-    // Temperature conversions may use negative values.
-    // TODO: return true for choices 1 through 4.
-    return false;
+    return choice >= INCHES_TO_CENTIMETERS && choice <= KILOGRAMS_TO_POUNDS;
 }
 
 bool isValidValueForChoice(int choice, double value) {
-    // TODO:
-    // 1. Invalid menu choices should return false.
-    // 2. Length and weight conversions should reject negative values.
-    // 3. Temperature conversions should allow negative values.
-    return false;
+    if (!isValidMenuChoice(choice)) {
+        return false;
+    }
+
+    if (requiresNonNegativeValue(choice) && value < 0) {
+        return false;
+    }
+
+    return true;
 }
 
 void printMenu() {
